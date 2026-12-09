@@ -28,7 +28,7 @@ async function board(){ const b = await V.api("brokers", "p=all"); const el = $(
 // ---------------------------------------------------------------- try a route: a real Jupiter quote, drawn as a line
 let tc = null, ta = 1, tv = 1, tq = 0;
 async function market(){ const [m, ms] = await timed(() => V.api("market")); if (m.error) { $("#tcoins").innerHTML = '<span class="sell mono" style="font-size:12px">' + V.esc(m.error) + "</span>"; return; }
-  MK = m.tokens; ViaRoute.tickers = MK.map(t => t.sym).slice(0, 40); log("read " + MK.length + " coins moving on Jupiter", ms);
+  MK = m.tokens.filter(V.meme); if (!MK.length) MK = m.tokens; ViaRoute.tickers = MK.map(t => t.sym).slice(0, 40); log("read " + MK.length + " coins moving on Jupiter", ms);
   const pick = MK.filter(t => (t.liq || 0) > 2e4).sort((a, b) => (b.vol24 || 0) - (a.vol24 || 0)).slice(0, 7); $("#tcoins").innerHTML = pick.map((t, i) => '<button data-m="' + t.mint + '"' + (i ? "" : ' class="on"') + ">$" + V.esc(t.sym) + "</button>").join(""); tc = pick[0]; quote(); }
 $("#tcoins").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tc = MK.find(t => t.mint === b.dataset.m); $$("#tcoins button").forEach(x => x.classList.toggle("on", x === b)); quote(); });
 $("#tamt").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; ta = +b.dataset.v; $$("#tamt button").forEach(x => x.classList.toggle("on", x === b)); quote(); });

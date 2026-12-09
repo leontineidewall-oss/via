@@ -10,7 +10,7 @@ V.usd = v => v == null || isNaN(v) ? "—" : "$" + (Math.abs(v) >= 1e4 ? V.big(v
 V.sol = (v, d) => v == null || isNaN(v) ? "—" : V.num(v, d == null ? (Math.abs(v) < .01 ? 6 : 4) : d) + " SOL";
 V.pct = (v, d) => v == null || isNaN(v) ? "—" : (v > 0 ? "+" : "") + Number(v).toFixed(d == null ? 2 : d) + "%";
 V.ago = t => { if (!t) return "—"; const s = Math.max(0, Date.now() / 1000 - t); return s < 60 ? Math.floor(s) + "s ago" : s < 3600 ? Math.floor(s / 60) + "m ago" : s < 86400 ? Math.floor(s / 3600) + "h ago" : Math.floor(s / 86400) + "d ago"; };
-V.isAddr = X.isAddr; V.RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+V.isAddr = X.isAddr; V.meme = t => !(t.tags || []).some(g => /stock|rwa|equit|pre-ipo|prestock|stable|lst/i.test(g)); V.RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 V.scan = (k, v) => "https://solscan.io/" + k + "/" + v;
 V.LAMPORTS = 1e9; V.WSOL = "So11111111111111111111111111111111111111112";
 V.store = { get: k => { try { return localStorage.getItem("via:" + k); } catch (e) { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem("via:" + k) : localStorage.setItem("via:" + k, v); } catch (e) {} } };

@@ -12,7 +12,7 @@
 </head><body>
 <header class="top"><a class="wm" href="/home" aria-label="via home"><span data-mark></span>via</a>
 <nav class="links"><a href="/home">Home</a><a href="/trade">Trade</a><a href="/broker">Get a link</a><a href="/brokers">Brokers</a><a href="/receipts">Receipts</a><a href="/holders">Holders</a><a href="/docs">Docs</a></nav>
-<div class="r"><a class="btn sm hide-s" href="/status" title="every source, checked live"><i class="dot"></i>Status</a><button class="btn sm w" data-wallet>Connect</button><button class="burger" aria-label="menu">☰</button></div><div class="prog"></div></header>
+<div class="r"><button class="btn sm hide-s kbtn" data-pal title="search coins, pages, addresses">Search <kbd>⌘K</kbd></button><a class="btn sm hide-s" href="/status" title="every source, checked live"><i class="dot"></i>Status</a><button class="btn sm w" data-wallet>Connect</button><button class="burger" aria-label="menu">☰</button></div><div class="prog"></div></header>
 <main class="tr">
   <aside class="card side-l" style="padding:14px">
     <input class="in" id="q" placeholder="search a coin or paste a mint" autocomplete="off" spellcheck="false">
@@ -21,6 +21,7 @@
   </aside>
   <section style="display:flex;flex-direction:column;gap:14px;min-width:0">
     <div class="card" id="coin"><div class="empty">pick a coin</div></div>
+    <div class="card chartc"><div class="chead"><div class="seg" id="tf"><button data-tf="1h">1H</button><button data-tf="1d" class="on">1D</button><button data-tf="7d">7D</button><button data-tf="30d">30D</button></div><div class="seg" id="cm" style="width:170px"><button data-m="candles" class="on">Candles</button><button data-m="line">Line</button></div></div><div class="cbox" id="cbox"><div class="empty cempty" id="cnone" hidden>no chart for this coin yet</div></div></div>
     <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h3 style="font-size:18px">Latest via fills</h3><a class="btn sm" href="/receipts">All receipts</a></div><div class="feed" id="feed"><div class="empty">reading the vault…</div></div></div>
   </section>
   <aside style="display:flex;flex-direction:column;gap:14px">
@@ -41,5 +42,5 @@
   </aside>
 </main>
 <footer class="foot"><div class="wrap"><a class="wm" href="/home" style="font-size:18px"><span data-mark></span>via</a><span>trade via me.</span><span class="sp"><a href="/">the gate</a><a href="/home">home</a><a href="/trade">trade</a><a href="/broker">get a link</a><a href="/brokers">brokers</a><a href="/receipts">receipts</a><a href="/holders">holders</a><a href="/key">your key</a><a href="/docs">docs</a><a href="/status">status</a></span></div><div class="wrap" style="margin-top:14px"><span class="dim" style="font:400 11.5px var(--mo)">Not advice. Coins can go to zero. Every fee is paid on chain in the trade itself, and every number here is read from Solana and Jupiter.</span></div></footer>
-<script src="/assets/js/tx.js"></script><script src="/assets/js/core.js"></script><script src="/assets/js/trade.js"></script>
+<script src="/assets/js/tx.js"></script><script src="/assets/js/core.js"></script><script src="/assets/js/chart.js"></script><script src="/assets/js/trade.js"></script>
 </body></html>

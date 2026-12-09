@@ -1,4 +1,4 @@
-// one endpoint: /api/via?a=config|market|search|token|quote|swap|rpc|record|fills|brokers|broker|holders|tx
+// one endpoint: /api/via?a=config|market|search|token|chart|quote|swap|rpc|record|fills|brokers|broker|holders|tx
 const L = require("./_lib"), T = require("../assets/js/tx.js");
 function send(res, code, body, age){ res.statusCode = code; res.setHeader("content-type", "application/json; charset=utf-8"); res.setHeader("cache-control", age ? "public, max-age=0, must-revalidate" : "no-store"); if (age) res.setHeader("vercel-cdn-cache-control", "max-age=" + age + ", stale-while-revalidate=" + age * 2); res.end(JSON.stringify(body)); }
 const q = (req, k) => (new URL(req.url, "http://x").searchParams.get(k) || "").trim();
@@ -9,6 +9,7 @@ const A = {
   async market(){ return [200, { tokens: await L.trending(), sol: await L.solPrice() }, 30]; },
   async search(req){ const s = q(req, "q"); if (!s) return bad("search needs q"); return [200, { tokens: await L.search(s) }, 30]; },
   async token(req){ const m = q(req, "m"); if (!T.isAddr(m)) return bad("that isn't a coin address"); const t = (await L.tokens([m]))[m]; return t ? [200, t, 30] : [404, { error: "jupiter doesn't know that coin" }]; },
+  async chart(req){ const m = q(req, "m"), tf = q(req, "tf") || "1d"; if (!T.isAddr(m)) return bad("that isn't a coin address"); if (!L.TFS[tf]) return bad("tf is 1h, 1d, 7d or 30d"); return [200, await L.chart(m, tf), tf === "1h" ? 20 : 60]; },
   async quote(req){ const u = new URL(req.url, "http://x").searchParams; return [200, await L.quote(Object.fromEntries(u)), 0]; },
   async swap(req){ if (req.method !== "POST") return bad("post the quote"); return [200, await L.swapix(await json(req)), 0]; },
   async rpc(req){ if (req.method !== "POST") return bad("post a json-rpc call"); const b = await json(req); return [200, { result: await L.relay(b) }, 0]; },

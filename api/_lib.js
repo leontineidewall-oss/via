@@ -61,6 +61,17 @@ async function quote(p){ for (const k of QK) if (!p[k]) { const e = new Error("a
 async function swapix(b){ if (!b || !b.quoteResponse || !T.isAddr(b.userPublicKey)) { const e = new Error("a swap needs a quote and a wallet"); e.status = 400; throw e; }
   return http(JUP + "/swap/v1/swap-instructions", { method: "POST", body: JSON.stringify({ quoteResponse: b.quoteResponse, userPublicKey: b.userPublicKey, wrapAndUnwrapSol: true, dynamicComputeUnitLimit: true, prioritizationFeeLamports: { priorityLevelWithMaxLamports: { maxLamports: 1500000, priorityLevel: "high" } } }) }, 15000); }
 
+// ---------------------------------------------------------------- charts: GeckoTerminal's public OHLCV for the coin's deepest pool
+const GT = "https://api.geckoterminal.com/api/v2/networks/solana";
+const TFS = { "1h": ["minute", 1, 60], "1d": ["minute", 15, 96], "7d": ["hour", 1, 168], "30d": ["hour", 4, 180] };
+async function chart(mint, tf){ const T0 = TFS[tf] || TFS["1d"];
+  const pool = await cached("pool:" + mint, 600e3, async () => { const j = await http(GT + "/tokens/" + mint + "/pools?page=1");
+    const ps = (j.data || []).map(p => ({ address: p.attributes.address, liq: +p.attributes.reserve_in_usd || 0, name: String(p.attributes.name || "").slice(0, 40), dex: p.relationships && p.relationships.dex && p.relationships.dex.data ? p.relationships.dex.data.id : null })).sort((a, b) => b.liq - a.liq); return ps[0] || null; });
+  if (!pool) return { pool: null, tf, candles: [] };
+  const j = await cached("ohlcv:" + pool.address + ":" + mint + ":" + tf, 30e3, () => http(GT + "/pools/" + pool.address + "/ohlcv/" + T0[0] + "?aggregate=" + T0[1] + "&limit=" + T0[2] + "&currency=usd&token=" + mint));
+  const list = ((j.data && j.data.attributes && j.data.attributes.ohlcv_list) || []).map(r => ({ t: +r[0], o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] })).filter(c => c.t && c.c > 0).sort((a, b) => a.t - b.t);
+  return { pool, tf, candles: list }; }
+
 // ---------------------------------------------------------------- the record: the vault's own history
 const memoOf = tx => { const ixs = (tx.transaction.message.instructions || []); for (const ix of ixs) if ((ix.program === "spl-memo" || ix.programId === T.MEMO) && typeof ix.parsed === "string") return ix.parsed;
   for (const l of (tx.meta && tx.meta.logMessages) || []) { const m = l.match(/Memo \(len \d+\): "(.*)"$/); if (m) return m[1].replace(/\\"/g, '"'); } return null; };
@@ -128,4 +139,4 @@ async function payout(){ const c = cfg(); if (!c.vault || !c.mint || !c.vaultKey
   memo.delete("record"); return { ok: true, paid, holders: pays.length, sigs }; }
 
 async function vaultInfo(){ const c = cfg(); if (!c.vault) return null; return cached("vault", 20e3, async () => ({ balance: (await rpc("getBalance", [c.vault, { commitment: "confirmed" }])).value })); }
-module.exports = { TAG, cfg, rpc, relay, http, search, tokens, trending, solPrice, quote, swapix, record, board, lookup, read, payout, holderList, keyFrom, vaultInfo, onCurve, memo, BPS, RENT_MIN, EVERY_MIN, RESERVE, MIN_POT, WSOL };
+module.exports = { chart, TFS, TAG, cfg, rpc, relay, http, search, tokens, trending, solPrice, quote, swapix, record, board, lookup, read, payout, holderList, keyFrom, vaultInfo, onCurve, memo, BPS, RENT_MIN, EVERY_MIN, RESERVE, MIN_POT, WSOL };

@@ -35,7 +35,7 @@ function frame(now){ x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.widt
 // the live line
 let seen = null;
 async function line(){ const [c, m, f] = await Promise.all([V.api("config"), V.api("market"), V.api("fills", "n=10")]); const g = $("#gline");
-  if (m && m.tokens && route) ViaRoute.tickers = m.tokens.filter(V.meme).map(t => t.sym).slice(0, 40);
+  if (m && m.tokens) ViaRoute.tickers = m.tokens.filter(V.meme).map(t => t.sym).slice(0, 40);
   if (c.error && m.error) { g.textContent = "the chain is quiet right now"; return; }
   g.innerHTML = (c.sol ? "SOL " + V.usd(c.sol) + " <b>·</b> " : "") + (m.tokens ? m.tokens.filter(V.meme).length + " coins moving on Jupiter <b>·</b> " : "") + (f && f.live ? V.num(f.total, 0) + " fills on record" : "the record is warming up");
   if (f && f.fills) { if (seen && route) f.fills.filter(z => !seen.has(z.sig)).slice(0, 3).forEach((z, i) => setTimeout(() => ViaRoute.fill(z), i * 600)); seen = new Set(f.fills.map(z => z.sig)); } }

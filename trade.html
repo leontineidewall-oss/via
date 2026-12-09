@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>via · trade</title>
+<meta name="description" content="Buy or sell any Solana coin through a link. Jupiter's route, the 1% split, one transaction you sign.">
+<meta name="theme-color" content="#050506">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="via · trade"><meta property="og:description" content="Buy or sell any Solana coin through a link. Jupiter's route, the 1% split, one transaction you sign."><meta property="og:image" content="/og.jpg"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="via · trade"><meta name="twitter:description" content="Buy or sell any Solana coin through a link. Jupiter's route, the 1% split, one transaction you sign."><meta name="twitter:image" content="/og.jpg">
+<link rel="preload" href="/assets/fonts/ms9.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/assets/fonts/in4.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/via.css">
+</head><body>
+<header class="top"><a class="wm" href="/" aria-label="via home"><span data-mark></span>via</a>
+<nav class="links"><a href="/trade">Trade</a><a href="/broker">Get a link</a><a href="/brokers">Brokers</a><a href="/receipts">Receipts</a><a href="/holders">Holders</a><a href="/docs">Docs</a></nav>
+<div class="r"><a class="btn sm hide-s" href="/status" title="every source, checked live"><i class="dot"></i>Status</a><button class="btn sm w" data-wallet>Connect</button><button class="burger" aria-label="menu">☰</button></div><div class="prog"></div></header>
+<main class="tr">
+  <aside class="card side-l" style="padding:14px">
+    <input class="in" id="q" placeholder="search a coin or paste a mint" autocomplete="off" spellcheck="false">
+    <div class="eyebrow" style="margin:16px 4px 8px;font-size:10.5px">trending on Jupiter</div>
+    <div class="list" id="list"><div class="empty">reading the market…</div></div>
+  </aside>
+  <section style="display:flex;flex-direction:column;gap:14px;min-width:0">
+    <div class="card" id="coin"><div class="empty">pick a coin</div></div>
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h3 style="font-size:18px">Latest via fills</h3><a class="btn sm" href="/receipts">All receipts</a></div><div class="feed" id="feed"><div class="empty">reading the vault…</div></div></div>
+  </section>
+  <aside style="display:flex;flex-direction:column;gap:14px">
+    <div class="card ticket">
+      <div class="via-bar direct" id="vb">trading direct</div>
+      <div class="seg side" id="side" style="margin-top:14px"><button data-s="buy" class="on">Buy</button><button data-s="sell">Sell</button></div>
+      <label class="lab" style="margin-top:16px" id="al">You spend (SOL)</label>
+      <input class="in" id="amt" inputmode="decimal" placeholder="0.00" autocomplete="off" style="height:54px;font-size:20px">
+      <div class="chips" id="ac" style="margin-top:8px"></div>
+      <label class="lab" style="margin-top:16px">Max slippage</label>
+      <div class="chips" id="sl"><button data-v="50">0.5%</button><button data-v="100">1%</button><button data-v="300" class="on">3%</button><button data-v="1000">10%</button></div>
+      <div id="bd" style="margin-top:16px"></div>
+      <button class="btn y lg" id="go" style="width:100%;margin-top:14px">Connect to trade</button>
+      <div id="msg" class="dim" style="font:400 12px var(--mo);margin-top:10px;min-height:18px"></div>
+      <div id="rc"></div>
+    </div>
+    <div class="card" id="wal"><h3 style="font-size:17px">Your wallet</h3><div id="wb" class="dim" style="font:400 13px var(--mo);margin-top:8px">not connected</div></div>
+  </aside>
+</main>
+<footer class="foot"><div class="wrap"><a class="wm" href="/" style="font-size:18px"><span data-mark></span>via</a><span>trade via me.</span><span class="sp"><a href="/trade">trade</a><a href="/broker">get a link</a><a href="/brokers">brokers</a><a href="/receipts">receipts</a><a href="/holders">holders</a><a href="/key">your key</a><a href="/docs">docs</a><a href="/status">status</a></span></div><div class="wrap" style="margin-top:14px"><span class="dim" style="font:400 11.5px var(--mo)">Not advice. Coins can go to zero. Every fee is paid on chain in the trade itself, and every number here is read from Solana and Jupiter.</span></div></footer>
+<script src="/assets/js/tx.js"></script><script src="/assets/js/core.js"></script><script src="/assets/js/trade.js"></script>
+</body></html>

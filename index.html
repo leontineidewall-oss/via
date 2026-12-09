@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>via · trade via me</title>
+<meta name="description" content="Share a link. Every buy or sell through it pays you 0.5% in the same transaction. The other 0.5% goes to $VIA holders every 5 minutes.">
+<meta name="theme-color" content="#050506">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="via · trade via me"><meta property="og:description" content="Share a link. Every buy or sell through it pays you 0.5% in the same transaction. The other 0.5% goes to $VIA holders every 5 minutes."><meta property="og:image" content="/og.jpg"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="via · trade via me"><meta name="twitter:description" content="Share a link. Every buy or sell through it pays you 0.5% in the same transaction. The other 0.5% goes to $VIA holders every 5 minutes."><meta name="twitter:image" content="/og.jpg">
+<link rel="preload" href="/assets/fonts/ms9.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/assets/fonts/in4.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/via.css">
+</head><body>
+<header class="top"><a class="wm" href="/" aria-label="via home"><span data-mark></span>via</a>
+<nav class="links"><a href="/trade">Trade</a><a href="/broker">Get a link</a><a href="/brokers">Brokers</a><a href="/receipts">Receipts</a><a href="/holders">Holders</a><a href="/docs">Docs</a></nav>
+<div class="r"><a class="btn sm hide-s" href="/status" title="every source, checked live"><i class="dot"></i>Status</a><button class="btn sm w" data-wallet>Connect</button><button class="burger" aria-label="menu">☰</button></div><div class="prog"></div></header>
+<main>
+<section class="hero" id="top">
+  <canvas id="route" aria-hidden="true"></canvas>
+  <div class="in">
+    <span class="pill live"><i class="dot"></i><span id="hl">reading the chain…</span></span><br><br>
+    <div class="word" id="word">v<span id="iota">ı</span>a</div>
+    <div class="tag">trade <b>via</b> me</div>
+    <p class="sub">Share a link. Every buy or sell through it pays you <b class="y">0.5%</b>, in the same transaction. The other 0.5% goes to $VIA holders every 5 minutes.</p>
+    <div class="cta"><a class="btn y lg" href="/broker">Get your link →</a><a class="btn lg" href="/trade">Trade</a></div>
+  </div>
+  <div class="strip">
+    <div class="stat"><div class="k">SOL</div><div class="v" id="s1">—</div><div class="s">from Jupiter</div></div>
+    <div class="stat"><div class="k">Fills on record</div><div class="v" id="s2">—</div><div class="s" id="s2s">read from the vault</div></div>
+    <div class="stat"><div class="k">Paid to brokers</div><div class="v" id="s3">—</div><div class="s">in the trades themselves</div></div>
+    <div class="stat"><div class="k">Solana slot</div><div class="v" id="s4">—</div><div class="s">through the relay</div></div>
+  </div>
+</section>
+
+<section class="sec" id="loop"><div class="wrap">
+  <div class="eyebrow rv"><b>01</b> the loop</div>
+  <h2 class="rv">A broker is a link. <em>Anyone can be one.</em></h2>
+  <p class="lede rv">No signup and nothing to claim. Your link carries your address, and every trade made through it pays you inside the trade.</p>
+  <div class="loop rv">
+    <div class="card"><span class="n">THE TRADER</span><h3>Opens your link</h3><p>Picks any Solana coin and buys or sells. With a key made in their browser, or their own wallet.</p></div>
+    <div class="arr">→</div>
+    <div class="card"><span class="n">ONE TRANSACTION</span><h3>Swap + 1%</h3><p>Jupiter finds the route. The same transaction moves 0.5% to you and 0.5% to the holders' vault, tagged with a memo.</p></div>
+    <div class="arr">→</div>
+    <div class="card"><span class="n">THE SPLIT</span><h3>You, then holders</h3><p>Your 0.5% lands the second it fills. The holders' half is paid to $VIA holders every 5 minutes, pro rata.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="live" style="padding-top:20px"><div class="wrap">
+  <div class="eyebrow rv"><b>02</b> live</div>
+  <h2 class="rv">Every fill, <em>as it lands.</em></h2>
+  <p class="lede rv">Read from the holders' vault on Solana: every via trade sends it a transfer, so its history is the record. Tap one for its receipt.</p>
+  <div class="card rv" style="margin-top:34px;padding:8px 16px"><div class="feed" id="feed"><div class="empty">reading the vault…</div></div></div>
+</div></section>
+
+<section class="sec" id="math"><div class="wrap">
+  <div class="eyebrow rv"><b>03</b> the math</div>
+  <h2 class="rv">Shill once. <em>Get paid every trade.</em></h2>
+  <div class="splitv rv">
+    <div class="card calc">
+      <label class="lab">Volume through your link, per day</label>
+      <div class="big"><span id="cv">25</span> <span class="dim" style="font-size:.5em">SOL</span></div>
+      <input type="range" id="cr" min="1" max="500" value="25" style="margin:18px 0 8px">
+      <div class="chips" id="cchips"><button data-v="5">5</button><button data-v="25" class="on">25</button><button data-v="100">100</button><button data-v="500">500</button></div>
+    </div>
+    <div class="card">
+      <div class="kv"><span>you, per day (0.5%)</span><b class="y" id="c1">—</b></div>
+      <div class="kv"><span>you, per 30 days</span><b id="c2">—</b></div>
+      <div class="kv"><span>in dollars, today's SOL</span><b id="c3">—</b></div>
+      <div class="kv"><span>holders, per day (0.5%)</span><b id="c4">—</b></div>
+      <div class="kv"><span>what the trader pays</span><b>1% on top of pool fees</b></div>
+      <p class="dim" style="font:400 12px var(--mo);margin:14px 0 0">This is arithmetic, not a promise. Your link earns what people actually trade through it.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="tx"><div class="wrap">
+  <div class="eyebrow rv"><b>04</b> one transaction</div>
+  <h2 class="rv">Nothing to claim. <em>Nothing held.</em></h2>
+  <p class="lede rv">via builds the transaction, your browser or wallet signs it, and Solana runs every step or none of them. This is what's inside a buy through a link.</p>
+  <div class="grid g2 rv" style="margin-top:34px">
+    <div class="card" id="txv" style="font:400 13px var(--mo)">
+      <div class="kv"><span>1 · compute budget</span><span>priority fee, set by Jupiter</span></div>
+      <div class="kv"><span>2 · the swap</span><span>Jupiter's best route</span></div>
+      <div class="kv"><span>3 · transfer</span><span class="y">0.5% → holders' vault</span></div>
+      <div class="kv"><span>4 · transfer</span><span class="y">0.5% → the broker</span></div>
+      <div class="kv"><span>5 · memo</span><span>via:fill:&lt;broker&gt;</span></div>
+    </div>
+    <div class="card"><h3>Checked before you sign</h3><p class="dim" style="margin:10px 0 16px">Every trade is simulated first. If it would fail, you see why and nothing is signed. Your key never leaves your browser: the server only sees your address and the signed transaction.</p>
+      <div class="flags"><span class="flag ok">simulated first</span><span class="flag ok">one signature</span><span class="flag ok">no custody</span><span class="flag ok">fees on chain</span><span class="flag ok">no cookies</span></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="top5"><div class="wrap">
+  <div class="eyebrow rv"><b>05</b> brokers</div>
+  <h2 class="rv">Who's earning <em>right now.</em></h2>
+  <div class="card rv" style="margin-top:34px"><div id="tb"><div class="empty">reading the vault…</div></div><div style="margin-top:14px"><a class="btn sm" href="/brokers">Full board →</a></div></div>
+</div></section>
+
+<section class="sec" id="limits"><div class="wrap">
+  <div class="eyebrow rv"><b>06</b> honest limits</div>
+  <h2 class="rv">What via <em>doesn't do.</em></h2>
+  <div class="grid g3 rv" style="margin-top:34px">
+    <div class="card"><h3>Your own link</h3><p class="dim">Trading through your own link from the same wallet counts as direct. From a second wallet it works as a 0.5% rebate. That's fine, and it's on the record like everything else.</p></div>
+    <div class="card"><h3>1% on top</h3><p class="dim">The trader pays 1% plus the pools' own fees and Solana's network fee. Direct trades, with no link, pay 0.5%.</p></div>
+    <div class="card"><h3>Empty broker wallets</h3><p class="dim">Solana won't send a tiny amount to a wallet with no SOL. Keep 0.001 SOL in yours, or small fees stay with the trader.</p></div>
+    <div class="card"><h3>Browser keys are hot</h3><p class="dim">A key made here lives in this browser. Export it, or clear your browser and lose it. Nobody can recover it.</p></div>
+    <div class="card"><h3>Holders' payouts</h3><p class="dim">Paid every 5 minutes once $VIA is live, pro rata, to wallets (not pools). Rounds under 0.01 SOL roll over.</p></div>
+    <div class="card"><h3>Not advice</h3><p class="dim">via shows routes and numbers. What you buy is yours. Coins can go to zero.</p></div>
+  </div>
+  <div style="margin-top:50px;text-align:center" class="rv"><a class="btn y lg" href="/broker">Get your link →</a></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><a class="wm" href="/" style="font-size:18px"><span data-mark></span>via</a><span>trade via me.</span><span class="sp"><a href="/trade">trade</a><a href="/broker">get a link</a><a href="/brokers">brokers</a><a href="/receipts">receipts</a><a href="/holders">holders</a><a href="/key">your key</a><a href="/docs">docs</a><a href="/status">status</a></span></div><div class="wrap" style="margin-top:14px"><span class="dim" style="font:400 11.5px var(--mo)">Not advice. Coins can go to zero. Every fee is paid on chain in the trade itself, and every number here is read from Solana and Jupiter.</span></div></footer>
+<script src="/assets/js/tx.js"></script><script src="/assets/js/core.js"></script><script src="/assets/js/route.js"></script><script src="/assets/js/home.js"></script>
+</body></html>

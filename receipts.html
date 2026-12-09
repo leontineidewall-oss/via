@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>via · receipts</title>
+<meta name="description" content="Every via fill, with its split and its transaction. Paste any signature to check it.">
+<meta name="theme-color" content="#050506">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="via · receipts"><meta property="og:description" content="Every via fill, with its split and its transaction. Paste any signature to check it."><meta property="og:image" content="/og.jpg"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="via · receipts"><meta name="twitter:description" content="Every via fill, with its split and its transaction. Paste any signature to check it."><meta name="twitter:image" content="/og.jpg">
+<link rel="preload" href="/assets/fonts/ms9.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/assets/fonts/in4.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/via.css">
+</head><body>
+<header class="top"><a class="wm" href="/" aria-label="via home"><span data-mark></span>via</a>
+<nav class="links"><a href="/trade">Trade</a><a href="/broker">Get a link</a><a href="/brokers">Brokers</a><a href="/receipts">Receipts</a><a href="/holders">Holders</a><a href="/docs">Docs</a></nav>
+<div class="r"><a class="btn sm hide-s" href="/status" title="every source, checked live"><i class="dot"></i>Status</a><button class="btn sm w" data-wallet>Connect</button><button class="burger" aria-label="menu">☰</button></div><div class="prog"></div></header>
+<main class="wrap">
+  <div class="pagehead"><div class="eyebrow"><b>receipts</b> every fill</div><h1>Every fill <em>gets a receipt.</em></h1><p class="lede">Paste a transaction signature to see if it's a via fill and where its 1% went. Or watch them land.</p></div>
+  <div class="card"><label class="lab">Transaction signature</label><div style="display:flex;gap:8px"><input class="in" id="sig" placeholder="paste a signature" autocomplete="off" spellcheck="false"><button class="btn y" id="chk">Check</button></div><div id="res" style="margin-top:14px"></div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin:34px 0 10px"><h3>Latest fills</h3><span class="pill live"><i class="dot"></i><span id="lv">reading…</span></span></div>
+  <div class="card" style="padding:8px 16px"><div class="feed" id="feed"><div class="empty">reading the vault…</div></div></div>
+</main>
+<footer class="foot"><div class="wrap"><a class="wm" href="/" style="font-size:18px"><span data-mark></span>via</a><span>trade via me.</span><span class="sp"><a href="/trade">trade</a><a href="/broker">get a link</a><a href="/brokers">brokers</a><a href="/receipts">receipts</a><a href="/holders">holders</a><a href="/key">your key</a><a href="/docs">docs</a><a href="/status">status</a></span></div><div class="wrap" style="margin-top:14px"><span class="dim" style="font:400 11.5px var(--mo)">Not advice. Coins can go to zero. Every fee is paid on chain in the trade itself, and every number here is read from Solana and Jupiter.</span></div></footer>
+<script src="/assets/js/tx.js"></script><script src="/assets/js/core.js"></script><script src="/assets/js/receipts.js"></script>
+</body></html>

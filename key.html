@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>via · your key</title>
+<meta name="description" content="A key made in this browser: fund it, trade with it, cash out, export it or burn it.">
+<meta name="theme-color" content="#050506">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="via · your key"><meta property="og:description" content="A key made in this browser: fund it, trade with it, cash out, export it or burn it."><meta property="og:image" content="/og.jpg"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="via · your key"><meta name="twitter:description" content="A key made in this browser: fund it, trade with it, cash out, export it or burn it."><meta name="twitter:image" content="/og.jpg">
+<link rel="preload" href="/assets/fonts/ms9.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/assets/fonts/in4.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/via.css">
+</head><body>
+<header class="top"><a class="wm" href="/" aria-label="via home"><span data-mark></span>via</a>
+<nav class="links"><a href="/trade">Trade</a><a href="/broker">Get a link</a><a href="/brokers">Brokers</a><a href="/receipts">Receipts</a><a href="/holders">Holders</a><a href="/docs">Docs</a></nav>
+<div class="r"><a class="btn sm hide-s" href="/status" title="every source, checked live"><i class="dot"></i>Status</a><button class="btn sm w" data-wallet>Connect</button><button class="burger" aria-label="menu">☰</button></div><div class="prog"></div></header>
+<main class="wrap">
+  <div class="pagehead"><div class="eyebrow"><b>your key</b> made in this browser</div><h1>No app. <em>No account.</em></h1><p class="lede">This browser makes a Solana key with its own randomness and keeps it here. via's server never sees it: only your address and the transactions you sign.</p></div>
+  <div id="none" class="card" hidden><h3>No key in this browser yet</h3><p class="dim">Make one in a click, or bring a secret key you already have.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn y" id="make">Make a key</button><button class="btn" id="imp">Import a key</button></div><div id="impf" hidden style="margin-top:14px"><textarea class="in" id="impv" rows="3" placeholder="base58 secret key or [byte array]"></textarea><button class="btn sm" id="impgo" style="margin-top:8px">Import</button></div><p class="warn mono" id="nokey" hidden style="font-size:12px;margin-top:12px">this browser can't make ed25519 keys. connect a wallet instead.</p></div>
+  <div id="has" hidden>
+    <div class="grid g2">
+      <div class="card"><label class="lab">Address · send SOL here to fund it</label><div class="linkbox"><span id="ad">—</span><button class="btn sm" id="adc">Copy</button></div>
+        <div class="grid g2" style="margin-top:16px"><div class="stat"><div class="k">SOL</div><div class="v" id="bs">—</div><div class="s" id="bu">—</div></div><div class="stat"><div class="k">coins</div><div class="v" id="bn">—</div><div class="s">with a balance</div></div></div>
+        <div id="toks" style="margin-top:14px"></div></div>
+      <div class="card"><h3>Cash out</h3><p class="dim" style="font-size:14px">Send SOL from this key to any address.</p><label class="lab">To</label><input class="in" id="to" placeholder="address" autocomplete="off" spellcheck="false"><label class="lab" style="margin-top:12px">Amount (SOL)</label><div style="display:flex;gap:8px"><input class="in" id="amt" inputmode="decimal" placeholder="0.00"><button class="btn" id="max">Max</button></div><button class="btn y" id="send" style="width:100%;margin-top:12px">Send</button><div id="sm" class="mono dim" style="font-size:12px;margin-top:10px"></div></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h3>Export</h3><p class="dim" style="font-size:14px">Your secret key, for Phantom, Solflare or Backpack ("import private key"). Anyone with it owns this wallet.</p><div class="linkbox" style="filter:blur(6px);transition:filter .2s;user-select:none" id="sk"><span>••••••••••••••••••••••••••••••••••••••••••••••••••••••••</span></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm" id="hold">Hold to see</button><button class="btn sm" id="skc">Copy</button></div></div>
+      <div class="card"><h3>Burn</h3><p class="dim" style="font-size:14px">Delete this key from this browser. Move your funds or export it first: nobody can bring it back.</p><input class="in" id="bt" placeholder='type "burn"' autocomplete="off"><button class="btn" id="burn" style="width:100%;margin-top:10px">Burn this key</button></div>
+    </div>
+  </div>
+</main>
+<footer class="foot"><div class="wrap"><a class="wm" href="/" style="font-size:18px"><span data-mark></span>via</a><span>trade via me.</span><span class="sp"><a href="/trade">trade</a><a href="/broker">get a link</a><a href="/brokers">brokers</a><a href="/receipts">receipts</a><a href="/holders">holders</a><a href="/key">your key</a><a href="/docs">docs</a><a href="/status">status</a></span></div><div class="wrap" style="margin-top:14px"><span class="dim" style="font:400 11.5px var(--mo)">Not advice. Coins can go to zero. Every fee is paid on chain in the trade itself, and every number here is read from Solana and Jupiter.</span></div></footer>
+<script src="/assets/js/tx.js"></script><script src="/assets/js/core.js"></script><script src="/assets/js/key.js"></script>
+</body></html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>via · docs</title>
+<meta name="description" content="How via works: links, the 1% split in one transaction, receipts from the chain, browser keys and the 5-minute holder payouts.">
+<meta name="theme-color" content="#050506">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="via · docs"><meta property="og:description" content="How via works: links, the 1% split in one transaction, receipts from the chain, browser keys and the 5-minute holder payouts."><meta property="og:image" content="/og.jpg"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="via · docs"><meta name="twitter:description" content="How via works: links, the 1% split in one transaction, receipts from the chain, browser keys and the 5-minute holder payouts."><meta name="twitter:image" content="/og.jpg">
+<link rel="preload" href="/assets/fonts/ms9.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/assets/fonts/in4.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/via.css">
+</head><body>
+<header class="top"><a class="wm" href="/" aria-label="via home"><span data-mark></span>via</a>
+<nav class="links"><a href="/trade">Trade</a><a href="/broker">Get a link</a><a href="/brokers">Brokers</a><a href="/receipts">Receipts</a><a href="/holders">Holders</a><a href="/docs">Docs</a></nav>
+<div class="r"><a class="btn sm hide-s" href="/status" title="every source, checked live"><i class="dot"></i>Status</a><button class="btn sm w" data-wallet>Connect</button><button class="burger" aria-label="menu">☰</button></div><div class="prog"></div></header>
+<main class="wrap docs">
+  <div class="pagehead"><div class="eyebrow"><b>docs</b> the whole thing</div><h1>How via <em>works.</em></h1></div>
+  <div style="display:grid;grid-template-columns:200px 1fr;gap:40px" class="dg">
+    <nav class="toc hide-s" style="position:sticky;top:90px;align-self:start"><a href="#link">The link</a><a href="#split">The split</a><a href="#tx">One transaction</a><a href="#keys">Keys and wallets</a><a href="#record">The record</a><a href="#holders">Holders</a><a href="#limits">Limits</a><a href="#api">API</a></nav>
+    <div>
+      <h2 id="link" style="margin-top:0">The link</h2>
+      <p>Any Solana address can be a broker. Its link is <code>via-site/v/&lt;address&gt;</code>. When someone opens it, their browser remembers that broker, and every trade they make on via sends that address 0.5%. Nothing is signed up and nothing is stored on our side: the link is the address.</p>
+      <p>Opening another link switches the broker. Choosing "trade direct" clears it.</p>
+      <h2 id="split">The split</h2>
+      <p>A trade through a link pays <b class="y">1%</b>: 0.5% to the broker and 0.5% to the holders' vault. A direct trade pays only the holders' 0.5%. Pools charge their own fees on top, and Solana charges its network fee.</p>
+      <ul><li><b>Buy:</b> you spend X SOL. 0.5% + 0.5% of X goes to the split and the rest buys the coin.</li><li><b>Sell:</b> 0.5% + 0.5% of the minimum SOL the swap guarantees comes out after the swap.</li><li>Trading through your own link from the same wallet counts as direct.</li></ul>
+      <h2 id="tx">One transaction</h2>
+      <p>via asks Jupiter for the best route, then adds two SOL transfers and a memo (<code>via:fill:&lt;broker&gt;</code>) to the same transaction. Solana runs all of it or none of it, so the broker can't be skipped and nobody has to claim anything later.</p>
+      <p>Before you sign, the transaction is simulated. If it would fail (not enough SOL, the price moved past your slippage), you see why and nothing is signed.</p>
+      <h2 id="keys">Keys and wallets</h2>
+      <p>Trade with a key made in this browser (WebCrypto, kept in this browser's storage, never sent anywhere) or with Phantom, Solflare or Backpack. Browser keys can be exported, imported and burned on <a href="/key">your key</a>. If you clear your browser without exporting, the key is gone.</p>
+      <h2 id="record">The record</h2>
+      <p>Every via trade sends a transfer to the holders' vault, so the vault's history on Solana is the full record. Receipts, the broker board and your link's earnings are read from it: there's no database of trades to trust.</p>
+      <h2 id="holders">Holders</h2>
+      <p>Every 5 minutes the vault pays $VIA holders, pro rata by balance. Pools and programs (accounts whose owner isn't a normal wallet) are skipped. If the round is under 0.01 SOL, it rolls over. Payouts carry a <code>via:payout</code> memo, so they're on the record too. Until $VIA is live, the vault simply fills.</p>
+      <h2 id="limits">Limits</h2>
+      <ul><li>Solana won't send less than ~0.00089 SOL to an empty wallet. Brokers should keep a little SOL in theirs.</li><li>Very large routes may not fit in one transaction. via says so before you sign.</li><li>Public RPCs can be slow. If a read fails, via shows "—" instead of a number.</li><li>Not advice. Coins can go to zero.</li></ul>
+      <h2 id="api">API</h2>
+      <p>Everything the site shows is public JSON: <code>/api/via?a=config</code>, <code>a=market</code>, <code>a=search&amp;q=</code>, <code>a=token&amp;m=</code>, <code>a=fills</code>, <code>a=brokers&amp;p=24h|7d|all</code>, <code>a=broker&amp;w=</code>, <code>a=holders</code>, <code>a=tx&amp;s=</code>.</p>
+    </div>
+  </div>
+</main>
+<footer class="foot"><div class="wrap"><a class="wm" href="/" style="font-size:18px"><span data-mark></span>via</a><span>trade via me.</span><span class="sp"><a href="/trade">trade</a><a href="/broker">get a link</a><a href="/brokers">brokers</a><a href="/receipts">receipts</a><a href="/holders">holders</a><a href="/key">your key</a><a href="/docs">docs</a><a href="/status">status</a></span></div><div class="wrap" style="margin-top:14px"><span class="dim" style="font:400 11.5px var(--mo)">Not advice. Coins can go to zero. Every fee is paid on chain in the trade itself, and every number here is read from Solana and Jupiter.</span></div></footer>
+<script src="/assets/js/tx.js"></script><script src="/assets/js/core.js"></script><script>VIA.boot("docs");document.querySelectorAll("code").forEach(c=>{c.innerHTML=c.innerHTML.replace("via-site",location.host)})</script>
+</body></html>

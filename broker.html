@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>via · get your link</title>
+<meta name="description" content="A broker is a link. Paste your address, share the link, and every trade through it pays you 0.5% in the same transaction.">
+<meta name="theme-color" content="#050506">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="via · get your link"><meta property="og:description" content="A broker is a link. Paste your address, share the link, and every trade through it pays you 0.5% in the same transaction."><meta property="og:image" content="/og.jpg"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="via · get your link"><meta name="twitter:description" content="A broker is a link. Paste your address, share the link, and every trade through it pays you 0.5% in the same transaction."><meta name="twitter:image" content="/og.jpg">
+<link rel="preload" href="/assets/fonts/ms9.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/assets/fonts/in4.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/via.css">
+</head><body>
+<header class="top"><a class="wm" href="/" aria-label="via home"><span data-mark></span>via</a>
+<nav class="links"><a href="/trade">Trade</a><a href="/broker">Get a link</a><a href="/brokers">Brokers</a><a href="/receipts">Receipts</a><a href="/holders">Holders</a><a href="/docs">Docs</a></nav>
+<div class="r"><a class="btn sm hide-s" href="/status" title="every source, checked live"><i class="dot"></i>Status</a><button class="btn sm w" data-wallet>Connect</button><button class="burger" aria-label="menu">☰</button></div><div class="prog"></div></header>
+<main class="wrap">
+  <div class="pagehead"><div class="eyebrow"><b>get a link</b> no signup</div><h1>A broker is <em>a link.</em></h1><p class="lede">Any Solana address can be a broker. Paste yours (or connect) and share the link. Every buy or sell made through it sends you 0.5% inside the trade, the second it fills.</p></div>
+  <div class="grid g2">
+    <div class="card">
+      <label class="lab">Your Solana address (where your fees land)</label>
+      <div style="display:flex;gap:8px"><input class="in" id="addr" placeholder="paste an address" autocomplete="off" spellcheck="false"><button class="btn" id="mine">Use mine</button></div>
+      <div id="out" style="margin-top:18px"></div>
+    </div>
+    <div class="card"><h3>Three things to know</h3>
+      <div class="kv"><span>1 · keep a little SOL</span><span>0.001 SOL in the wallet</span></div>
+      <p class="dim" style="font-size:13.5px;margin:6px 0 10px">Solana won't send a tiny amount to an empty wallet. Keep ~0.001 SOL in yours or the smallest fees stay with the trader.</p>
+      <div class="kv"><span>2 · links remember</span><span>in the trader's browser</span></div>
+      <p class="dim" style="font-size:13.5px;margin:6px 0 10px">Once someone opens your link, their trades on via keep paying you until they open another link or choose direct.</p>
+      <div class="kv"><span>3 · it's all on chain</span><span>every fee is a transfer</span></div>
+      <p class="dim" style="font-size:13.5px;margin:6px 0 0">Your earnings below are read from Solana, not from a database. Check any of them on solscan.</p></div>
+  </div>
+  <section style="padding:40px 0 0" id="stats" hidden>
+    <div class="eyebrow"><b>your link</b> on the record</div>
+    <div class="grid g4" style="margin-top:18px" id="sg"></div>
+    <div class="card" style="margin-top:14px;padding:8px 16px"><div class="feed" id="feed"></div></div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><a class="wm" href="/" style="font-size:18px"><span data-mark></span>via</a><span>trade via me.</span><span class="sp"><a href="/trade">trade</a><a href="/broker">get a link</a><a href="/brokers">brokers</a><a href="/receipts">receipts</a><a href="/holders">holders</a><a href="/key">your key</a><a href="/docs">docs</a><a href="/status">status</a></span></div><div class="wrap" style="margin-top:14px"><span class="dim" style="font:400 11.5px var(--mo)">Not advice. Coins can go to zero. Every fee is paid on chain in the trade itself, and every number here is read from Solana and Jupiter.</span></div></footer>
+<script src="/assets/js/tx.js"></script><script src="/assets/js/core.js"></script><script src="/assets/js/broker.js"></script>
+</body></html>

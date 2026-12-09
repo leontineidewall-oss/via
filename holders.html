@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>via · holders</title>
+<meta name="description" content="Half of every via fee goes to $VIA holders, paid every 5 minutes, pro rata.">
+<meta name="theme-color" content="#050506">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="via · holders"><meta property="og:description" content="Half of every via fee goes to $VIA holders, paid every 5 minutes, pro rata."><meta property="og:image" content="/og.jpg"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="via · holders"><meta name="twitter:description" content="Half of every via fee goes to $VIA holders, paid every 5 minutes, pro rata."><meta name="twitter:image" content="/og.jpg">
+<link rel="preload" href="/assets/fonts/ms9.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/assets/fonts/in4.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/via.css">
+</head><body>
+<header class="top"><a class="wm" href="/" aria-label="via home"><span data-mark></span>via</a>
+<nav class="links"><a href="/trade">Trade</a><a href="/broker">Get a link</a><a href="/brokers">Brokers</a><a href="/receipts">Receipts</a><a href="/holders">Holders</a><a href="/docs">Docs</a></nav>
+<div class="r"><a class="btn sm hide-s" href="/status" title="every source, checked live"><i class="dot"></i>Status</a><button class="btn sm w" data-wallet>Connect</button><button class="burger" aria-label="menu">☰</button></div><div class="prog"></div></header>
+<main class="wrap">
+  <div class="pagehead"><div class="eyebrow"><b>holders</b> every 5 minutes</div><h1>The other half <em>is yours.</em></h1><p class="lede">0.5% of every via trade lands in the holders' vault. Every 5 minutes the vault pays $VIA holders, pro rata, straight to their wallets.</p></div>
+  <div class="grid g4" id="hs"><div class="card stat"><div class="k">in the vault now</div><div class="v" id="h1">—</div><div class="s">waiting for the next round</div></div><div class="card stat"><div class="k">next round</div><div class="v" id="h2">—</div><div class="s" id="h2s">—</div></div><div class="card stat"><div class="k">fees on record</div><div class="v" id="h3">—</div><div class="s">from fills read so far</div></div><div class="card stat"><div class="k">$VIA</div><div class="v" id="h4">—</div><div class="s" id="h4s">—</div></div></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Payouts</h3><div id="pays" style="margin-top:10px"><div class="empty">reading the vault…</div></div></div>
+    <div class="card"><h3>How a round works</h3>
+      <div class="kv"><span>1</span><span>read every $VIA holder from Solana</span></div><div class="kv"><span>2</span><span>skip pools and programs (off-curve owners)</span></div><div class="kv"><span>3</span><span>split the vault, pro rata by balance</span></div><div class="kv"><span>4</span><span>send it, with a via:payout memo</span></div><div class="kv"><span>under 0.01 SOL</span><span>rolls to the next round</span></div><div class="kv"><span>vault address</span><span id="va">—</span></div>
+    </div>
+  </div>
+</main>
+<footer class="foot"><div class="wrap"><a class="wm" href="/" style="font-size:18px"><span data-mark></span>via</a><span>trade via me.</span><span class="sp"><a href="/trade">trade</a><a href="/broker">get a link</a><a href="/brokers">brokers</a><a href="/receipts">receipts</a><a href="/holders">holders</a><a href="/key">your key</a><a href="/docs">docs</a><a href="/status">status</a></span></div><div class="wrap" style="margin-top:14px"><span class="dim" style="font:400 11.5px var(--mo)">Not advice. Coins can go to zero. Every fee is paid on chain in the trade itself, and every number here is read from Solana and Jupiter.</span></div></footer>
+<script src="/assets/js/tx.js"></script><script src="/assets/js/core.js"></script><script src="/assets/js/holders.js"></script>
+</body></html>

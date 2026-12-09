@@ -73,20 +73,20 @@ V.holdings = async a => { const out = {}; for (const p of ["TokenkegQfeZyiNwAJbN
 // ---------------------------------------------------------------- the swap: Jupiter's route, plus the split, in one transaction
 // buy: you spend `amount` lamports; 0.5% goes to the broker, 0.5% to holders, the rest buys the coin.
 // sell: you sell `amount` raw tokens; 0.5% + 0.5% of the minimum SOL you'll get comes out after the swap.
-V.split = (amount, broker) => { const b = broker ? Math.floor(amount * 50 / 1e4) : 0, h = Math.floor(amount * 50 / 1e4); return { broker: b, holders: h }; };
-V.buildSwap = async o => { const c = await V.config(); if (!c.vault) throw new Error("trading opens when the fee vault is set");
+V.split = (amount, broker, vault) => { const b = broker ? Math.floor(amount * 50 / 1e4) : 0, h = vault ? Math.floor(amount * 50 / 1e4) : 0; return { broker: b, holders: h }; };
+V.buildSwap = async o => { const c = await V.config();
   const payer = o.payer, buy = o.side === "buy"; let broker = o.broker && o.broker !== payer && X.isAddr(o.broker) ? o.broker : null, note = null;
-  const [vb, bb] = await Promise.all([V.balance(c.vault), broker ? V.balance(broker) : Promise.resolve(1)]);
-  let fees = buy ? V.split(o.amount, broker) : null; const swapIn = buy ? o.amount - fees.broker - fees.holders : o.amount;
+  const [vb, bb] = await Promise.all([c.vault ? V.balance(c.vault) : Promise.resolve(1), broker ? V.balance(broker) : Promise.resolve(1)]);
+  let fees = buy ? V.split(o.amount, broker, c.vault) : null; const swapIn = buy ? o.amount - fees.broker - fees.holders : o.amount;
   const qs = new URLSearchParams({ inputMint: buy ? V.WSOL : o.mint, outputMint: buy ? o.mint : V.WSOL, amount: String(swapIn), slippageBps: String(o.slippageBps || 100) });
   const quote = await V.api("quote", qs.toString()); if (quote.error) throw new Error(/no route|could not find/i.test(quote.error) ? "jupiter has no route for this coin right now" : quote.error);
-  if (!buy) fees = V.split(+quote.otherAmountThreshold, broker);
+  if (!buy) fees = V.split(+quote.otherAmountThreshold, broker, c.vault);
   if (broker && !bb && fees.broker < c.rentMin) { note = "the broker's wallet is empty and this fee is too small to open it, so it stays with you"; if (buy) { /* keep it */ } fees.broker = 0; broker = null; }
-  if (!vb && fees.holders < c.rentMin) throw new Error("the holders' vault isn't funded yet");
+  if (c.vault && !vb && fees.holders < c.rentMin) throw new Error("the holders' vault isn't funded yet");
   const ix = await V.api("swap", "", { quoteResponse: quote, userPublicKey: payer }); if (ix.error) throw new Error(ix.error);
   const cb = (ix.computeBudgetInstructions || []).map(X.fromJup).map(i => { if (i.data[0] === 2) { const u = (i.data[1] | i.data[2] << 8 | i.data[3] << 16 | i.data[4] << 24) >>> 0; return X.cuLimit(Math.min(1400000, u + 40000)); } return i; });
   const ixs = cb.concat((ix.setupInstructions || []).map(X.fromJup), [X.fromJup(ix.swapInstruction)], ix.cleanupInstruction ? [X.fromJup(ix.cleanupInstruction)] : [], (ix.otherInstructions || []).map(X.fromJup));
-  if (fees.holders) ixs.push(X.transfer(payer, c.vault, fees.holders)); if (fees.broker) ixs.push(X.transfer(payer, broker, fees.broker)); ixs.push(X.memo("via:fill:" + (broker || "direct")));
+  if (fees.holders) ixs.push(X.transfer(payer, c.vault, fees.holders)); if (fees.broker) ixs.push(X.transfer(payer, broker, fees.broker)); ixs.push(X.transfer(payer, c.tag, 0), X.memo("via:fill:" + (broker || "direct")));
   const altKeys = ix.addressLookupTableAddresses || []; const alts = altKeys.length ? (await V.rpc("getMultipleAccounts", [altKeys, { encoding: "base64" }])).value.map((a, i) => a ? { key: altKeys[i], addresses: X.altAddresses(X.b64d(a.data[0])) } : null).filter(Boolean) : [];
   const bh = (await V.rpc("getLatestBlockhash", [{ commitment: "confirmed" }])).value.blockhash, tx = X.wrap(X.v0(payer, ixs, bh, alts));
   if (tx.length > 1232) throw new Error("this route is too big for one transaction. try a smaller amount");
@@ -110,5 +110,5 @@ V.boot = async page => {
 };
 // a fill as one line, used by every feed
 V.fillRow = (f, o) => { o = o || {}; const coin = f.sym ? "$" + V.esc(f.sym) : V.short(f.mint);
-  return '<a class="fr" href="/receipts?s=' + f.sig + '"><span class="t">' + V.ago(f.t) + '</span><span class="sd ' + f.side + '">' + f.side + '</span><span class="c">' + coin + '</span><span class="z">' + V.sol(f.size, 3) + '</span><span class="b">' + (f.broker ? "via " + V.short(f.broker) + ' <b class="y">+' + V.num(f.brokerFee, 5) + "</b>" : '<span class="dim">direct</span>') + '</span><span class="h">holders +' + V.num(f.holdersFee, 5) + "</span></a>"; };
+  return '<a class="fr" href="/receipts?s=' + f.sig + '"><span class="t">' + V.ago(f.t) + '</span><span class="sd ' + f.side + '">' + f.side + '</span><span class="c">' + coin + '</span><span class="z">' + V.sol(f.size, 3) + '</span><span class="b">' + (f.broker ? "via " + V.short(f.broker) + ' <b class="y">+' + V.num(f.brokerFee, 5) + "</b>" : '<span class="dim">direct</span>') + '</span><span class="h">' + (f.holdersFee ? "holders +" + V.num(f.holdersFee, 5) : "") + "</span></a>"; };
 })();

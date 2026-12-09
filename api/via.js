@@ -5,7 +5,7 @@ const q = (req, k) => (new URL(req.url, "http://x").searchParams.get(k) || "").t
 async function json(req){ if (req.body && typeof req.body === "object") return req.body; if (typeof req.body === "string") return JSON.parse(req.body); let s = ""; for await (const c of req) { s += c; if (s.length > 2e5) throw new Error("too big"); } return s ? JSON.parse(s) : {}; }
 const bad = m => [400, { error: m }];
 const A = {
-  async config(){ const c = L.cfg(); return [200, { vault: c.vault, mint: c.mint, bps: L.BPS, rentMin: L.RENT_MIN, everyMin: L.EVERY_MIN, payouts: !!(c.vault && c.mint && c.vaultKey && c.cron), store: !!c.store, rpc: c.rpcs.length > 1 ? "public" : "own", sol: await L.solPrice() }, 30]; },
+  async config(){ const c = L.cfg(); return [200, { vault: c.vault, tag: L.TAG, mint: c.mint, bps: L.BPS, rentMin: L.RENT_MIN, everyMin: L.EVERY_MIN, payouts: !!(c.vault && c.mint && c.vaultKey && c.cron), store: !!c.store, rpc: c.rpcs.length > 1 ? "public" : "own", sol: await L.solPrice() }, 30]; },
   async market(){ return [200, { tokens: await L.trending(), sol: await L.solPrice() }, 30]; },
   async search(req){ const s = q(req, "q"); if (!s) return bad("search needs q"); return [200, { tokens: await L.search(s) }, 30]; },
   async token(req){ const m = q(req, "m"); if (!T.isAddr(m)) return bad("that isn't a coin address"); const t = (await L.tokens([m]))[m]; return t ? [200, t, 30] : [404, { error: "jupiter doesn't know that coin" }]; },

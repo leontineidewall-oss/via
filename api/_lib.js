@@ -5,6 +5,8 @@ const crypto = require("crypto");
 const T = require("../assets/js/tx.js");
 const WSOL = "So11111111111111111111111111111111111111112";
 const BPS = { broker: 50, holders: 50 }, RENT_MIN = 890880, EVERY_MIN = 5;
+// every via trade sends 0 lamports to this public tag, so its history is the record even before the holders' vault exists
+const TAG = T.b58e(crypto.createHash("sha256").update("via:record:v1").digest());
 const JUP = "https://lite-api.jup.ag";
 
 function cfg(){ const e = process.env; return {
@@ -70,30 +72,33 @@ function read(tx, sig, vault){
   const t = tx.blockTime || null, slot = tx.slot || null;
   if (/^via:payout/.test(m)) { const out = xfers.filter(x => x.from === vault); return out.length ? { kind: "payout", sig, t, slot, total: out.reduce((a, x) => a + x.l, 0), n: out.length } : null; }
   const f = m.match(/^via:fill:([1-9A-HJ-NP-Za-km-z]{32,44}|direct)$/); if (!f) return null; const trader = keys[0], broker = f[1] === "direct" ? null : f[1];
-  const holders = xfers.filter(x => x.from === trader && x.to === vault).reduce((a, x) => a + x.l, 0); if (!holders) return null;
+  const holders = vault ? xfers.filter(x => x.from === trader && x.to === vault).reduce((a, x) => a + x.l, 0) : 0; if (!holders && !keys.includes(TAG)) return null;
   const brokerFee = broker ? xfers.filter(x => x.from === trader && x.to === broker).reduce((a, x) => a + x.l, 0) : 0;
   const d = {}; const add = (b, k) => { if (b.owner !== trader || b.mint === WSOL) return; d[b.mint] = (d[b.mint] || 0) + k * (+b.uiTokenAmount.uiAmountString || 0); };
   (tx.meta.preTokenBalances || []).forEach(b => add(b, -1)); (tx.meta.postTokenBalances || []).forEach(b => add(b, 1));
   const best = Object.entries(d).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0];
+  const solMove = tx.meta.preBalances && tx.meta.postBalances ? Math.abs(tx.meta.postBalances[0] - tx.meta.preBalances[0] + (tx.meta.fee || 0)) - holders - brokerFee : 0;
+  const size = holders ? holders * 1e4 / BPS.holders : brokerFee ? brokerFee * 1e4 / BPS.broker : Math.max(0, solMove);
   return { kind: "fill", sig, t, slot, trader, broker, side: best && best[1] < 0 ? "sell" : "buy", mint: best ? best[0] : null, amount: best ? Math.abs(best[1]) : null,
-    size: Math.round(holders * 1e4 / BPS.holders) / 1e9, brokerFee: brokerFee / 1e9, holdersFee: holders / 1e9 };
+    size: Math.round(size) / 1e9, brokerFee: brokerFee / 1e9, holdersFee: holders / 1e9 };
 }
 const getTx = sig => rpc("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0, commitment: "confirmed" }]);
 async function pool(items, n, fn){ const out = new Array(items.length); let i = 0; await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => { while (i < items.length) { const k = i++; try { out[k] = await fn(items[k]); } catch (e) { out[k] = undefined; } } })); return out; }
-async function record(){ const v = cfg().vault; if (!v) return { fills: [], payouts: [], live: false };
+async function scanOne(addr, key, vault){ const st = await sget(key, { list: [], top: null }); let sigs = await rpc("getSignaturesForAddress", [addr, Object.assign({ limit: 120, commitment: "confirmed" }, st.top ? { until: st.top } : {})]);
+  sigs = sigs.filter(s => !s.err); const got = await pool(sigs.map(s => s.signature), 5, async s => read(await getTx(s), s, vault)); const missed = got.filter(x => x === undefined).length, fresh = got.filter(Boolean);
+  const list = fresh.concat(st.list).slice(0, 3000); if (!missed) await sset(key, { list, top: sigs.length ? sigs[0].signature : st.top }); return { list, missed }; }
+async function record(){ const v = cfg().vault;
   return cached("record", 15e3, async () => {
-    const st = await sget("via:rec", { list: [], top: null }); let sigs = await rpc("getSignaturesForAddress", [v, Object.assign({ limit: 120, commitment: "confirmed" }, st.top ? { until: st.top } : {})]);
-    sigs = sigs.filter(s => !s.err); const got = await pool(sigs.map(s => s.signature), 5, async s => read(await getTx(s), s, v));
-    const missed = got.filter(x => x === undefined).length, fresh = got.filter(Boolean);
-    let list = st.list; if (fresh.length || (!missed && sigs.length)) { list = fresh.concat(list).slice(0, 3000); if (!missed) await sset("via:rec", { list, top: sigs.length ? sigs[0].signature : st.top }); else await sset("via:rec", { list: st.list, top: st.top }); }
+    const parts = await Promise.all([scanOne(TAG, "via:rec:tag", v)].concat(v ? [scanOne(v, "via:rec:" + v, v)] : []));
+    const seen = new Set(), list = []; parts.flatMap(p => p.list).sort((a, b) => (b.slot || 0) - (a.slot || 0)).forEach(x => { if (!seen.has(x.sig)) { seen.add(x.sig); list.push(x); } });
     const names = await tokens(list.filter(x => x.kind === "fill").slice(0, 300).map(x => x.mint).filter(Boolean));
     const fills = list.filter(x => x.kind === "fill").map(x => Object.assign({}, x, { sym: names[x.mint] ? names[x.mint].sym : null }));
-    return { fills, payouts: list.filter(x => x.kind === "payout"), live: true, partial: missed > 0 };
+    return { fills, payouts: list.filter(x => x.kind === "payout"), live: true, partial: parts.some(p => p.missed > 0) };
   }); }
 function board(fills, since){ const by = new Map(); fills.forEach(f => { if (!f.broker || (since && (f.t || 0) * 1000 < since)) return; const o = by.get(f.broker) || { broker: f.broker, fills: 0, volume: 0, earned: 0, traders: new Set(), last: 0 };
   o.fills++; o.volume += f.size; o.earned += f.brokerFee; o.traders.add(f.trader); o.last = Math.max(o.last, f.t || 0); by.set(f.broker, o); });
   return [...by.values()].map(o => Object.assign(o, { traders: o.traders.size, volume: Math.round(o.volume * 1e4) / 1e4, earned: Math.round(o.earned * 1e9) / 1e9 })).sort((a, b) => b.earned - a.earned || b.fills - a.fills); }
-async function lookup(sig){ const c = cfg(); const tx = await getTx(sig); if (!tx) return null; const r = c.vault ? read(tx, sig, c.vault) : null;
+async function lookup(sig){ const c = cfg(); const tx = await getTx(sig); if (!tx) return null; const r = read(tx, sig, c.vault);
   if (r && r.mint) { const n = await tokens([r.mint]); r.sym = n[r.mint] ? n[r.mint].sym : null; } return { found: true, via: r, t: tx.blockTime, slot: tx.slot, ok: !tx.meta.err }; }
 
 // ---------------------------------------------------------------- holders: every 5 minutes the vault pays $VIA holders, pro rata
@@ -123,4 +128,4 @@ async function payout(){ const c = cfg(); if (!c.vault || !c.mint || !c.vaultKey
   memo.delete("record"); return { ok: true, paid, holders: pays.length, sigs }; }
 
 async function vaultInfo(){ const c = cfg(); if (!c.vault) return null; return cached("vault", 20e3, async () => ({ balance: (await rpc("getBalance", [c.vault, { commitment: "confirmed" }])).value })); }
-module.exports = { cfg, rpc, relay, http, search, tokens, trending, solPrice, quote, swapix, record, board, lookup, read, payout, holderList, keyFrom, vaultInfo, onCurve, memo, BPS, RENT_MIN, EVERY_MIN, RESERVE, MIN_POT, WSOL };
+module.exports = { TAG, cfg, rpc, relay, http, search, tokens, trending, solPrice, quote, swapix, record, board, lookup, read, payout, holderList, keyFrom, vaultInfo, onCurve, memo, BPS, RENT_MIN, EVERY_MIN, RESERVE, MIN_POT, WSOL };
